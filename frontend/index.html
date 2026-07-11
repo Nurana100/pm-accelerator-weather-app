@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline Log — A Weather Logbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="30" cy="30" r="21" fill="none" stroke="currentColor" stroke-width="1"/>
+      <g stroke="currentColor" stroke-width="1">
+        <line x1="30" y1="6" x2="30" y2="11"/>
+        <line x1="30" y1="49" x2="30" y2="54"/>
+        <line x1="6" y1="30" x2="11" y2="30"/>
+        <line x1="49" y1="30" x2="54" y2="30"/>
+      </g>
+      <line x1="30" y1="30" x2="41" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="30" cy="30" r="2.5" fill="currentColor"/>
+    </svg>
+    <div>
+      <h1>Skyline Log</h1>
+      <p class="tagline">A weather logbook, kept by Nurana</p>
+    </div>
+  </div>
+  <button id="aboutBtn" class="ghost-btn">About PM Accelerator</button>
+</header>
+
+<main>
+  <!-- CREATE -->
+  <section class="panel" id="createPanel">
+    <h2><span class="entry-tag">Entry No. 01</span> Take a new reading</h2>
+    <form id="createForm" class="form-grid">
+      <label>
+        Location
+        <input type="text" id="locationInput" placeholder="e.g. Baku, Azerbaijan / zip / landmark" required />
+      </label>
+      <label>
+        From
+        <input type="date" id="startDateInput" required />
+      </label>
+      <label>
+        To
+        <input type="date" id="endDateInput" required />
+      </label>
+      <label class="notes-field">
+        Notes (optional)
+        <input type="text" id="notesInput" maxlength="500" placeholder="Anything you want to remember about this trip/query" />
+      </label>
+      <button type="submit" class="primary-btn">Log Reading</button>
+    </form>
+    <p id="createError" class="error-text"></p>
+  </section>
+
+  <!-- READ / TABLE -->
+  <section class="panel">
+    <div class="panel-header-row">
+      <h2><span class="entry-tag">Entry No. 02</span> The logbook <span id="recordCount" class="count-badge">0</span></h2>
+      <div class="export-row">
+        <span>Export ledger:</span>
+        <button data-fmt="json" class="chip-btn">JSON</button>
+        <button data-fmt="xml" class="chip-btn">XML</button>
+        <button data-fmt="csv" class="chip-btn">CSV</button>
+        <button data-fmt="markdown" class="chip-btn">MD</button>
+        <button data-fmt="pdf" class="chip-btn">PDF</button>
+      </div>
+    </div>
+    <div id="recordsList" class="records-list"></div>
+  </section>
+</main>
+
+<!-- Detail / edit modal -->
+<div id="detailModal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeModal" class="close-x">&times;</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- About modal -->
+<div id="aboutModal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeAbout" class="close-x">&times;</button>
+    <h2>About PM Accelerator</h2>
+    <p>
+      The Product Manager Accelerator Program is designed to support PM professionals through
+      every stage of their careers. From students looking for entry-level jobs to Directors
+      looking to take on a leadership role, our program has helped over hundreds of students
+      fulfill their career aspirations.
+    </p>
+    <p>
+      Our Product Manager Accelerator community is ready to help you land your next
+      PM role. Our program offers mentorship, mock interviews, resume/portfolio review,
+      and connections with industry professionals across product management, data,
+      technology, and beyond.
+    </p>
+    <p>
+      🔗 Learn more on LinkedIn: <a href="https://www.linkedin.com/school/pmaccelerator/" target="_blank" rel="noopener">Product Manager Accelerator</a>
+    </p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
